@@ -1,0 +1,7 @@
+cd Backend
+uvicorn main:app --reload --port 8000
+
+
+
+cd Frontend
+npm start

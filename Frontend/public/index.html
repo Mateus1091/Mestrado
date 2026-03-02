@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="navbar">
+    <h1>Gêmeo Digital Gerador Hidrelétrico</h1>
+  </header>
+
+  <main class="container">
+    <!-- Abas Fixas Externas -->
+    <div class="tabs-container">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="gerador">Gerador</button>
+        <button class="tab-btn" data-tab="anomalias">Anomalias</button>
+        <button class="tab-btn" data-tab="gravacao">Gravação de dados</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <!-- Conteúdo das Abas -->
+      <div class="tabs-content">
+        <!-- Aba Gerador -->
+        <div id="gerador" class="tab-content active">
+          <div class="gerador-layout">
+            <!-- Navegação em Pastas Verticais -->
+            <aside class="steps-tree">
+              <div class="tree-container">
+                <div class="folder-item active" data-step="1">
+                  <div class="folder-icon">📁</div>
+                  <div class="folder-label">Medições Analógicas</div>
+                  <div class="folder-connector"></div>
+                </div>
+
+                <div class="folder-item" data-step="2">
+                  <div class="folder-icon">📁</div>
+                  <div class="folder-label">Sinalizações</div>
+                  <div class="folder-connector"></div>
+                </div>
+
+                <div class="folder-item" data-step="3">
+                  <div class="folder-icon">📁</div>
+                  <div class="folder-label">CAG</div>
+                  <div class="folder-connector"></div>
+                </div>
+
+                <div class="folder-item" data-step="4">
+                  <div class="folder-icon">📁</div>
+                  <div class="folder-label">Dados Hidrológicos</div>
+                  <div class="folder-connector"></div>
+                </div>
+
+                <div class="folder-item" data-step="5">
+                  <div class="folder-icon">📁</div>
+                  <div class="folder-label">Proteção SOE A</div>
+                  <div class="folder-connector"></div>
+                </div>
+
+                <div class="folder-item" data-step="6">
+                  <div class="folder-icon">📁</div>
+                  <div class="folder-label">Proteção SOE B</div>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Conteúdo Principal -->
+            <main class="gerador-content">
+              <h2>Passo 1</h2>
+              <p>Conteúdo do passo 1 será adicionado aqui.</p>
+            </main>
+          </div>
+        </div>
+
+        <!-- Aba Anomalias -->
+        <div id="anomalias" class="tab-content">
+          <div class="gerador-layout">
+            <!-- Navegação em Pastas Verticais -->
+            <aside class="steps-tree">
+              <div class="tree-container">
+                <div class="folder-item active" data-step="1">
+                  <div class="folder-icon">📁</div>
+                  <div class="folder-label">Medições Analógicas</div>
+                  <div class="folder-connector"></div>
+                </div>
+
+                <div class="folder-item" data-step="2">
+                  <div class="folder-icon">📁</div>
+                  <div class="folder-label">Sinalizações</div>
+                  <div class="folder-connector"></div>
+                </div>
+
+                <div class="folder-item" data-step="3">
+                  <div class="folder-icon">📁</div>
+                  <div class="folder-label">CAG</div>
+                  <div class="folder-connector"></div>
+                </div>
+
+                <div class="folder-item" data-step="4">
+                  <div class="folder-icon">📁</div>
+                  <div class="folder-label">Dados Hidrológicos</div>
+                  <div class="folder-connector"></div>
+                </div>
+
+                <div class="folder-item" data-step="5">
+                  <div class="folder-icon">📁</div>
+                  <div class="folder-label">Proteção SOE A</div>
+                  <div class="folder-connector"></div>
+                </div>
+
+                <div class="folder-item" data-step="6">
+                  <div class="folder-icon">📁</div>
+                  <div class="folder-label">Proteção SOE B</div>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Conteúdo Principal -->
+            <main class="gerador-content">
+              <h2>Passo 1</h2>
+              <p>Conteúdo do passo 1 será adicionado aqui.</p>
+            </main>
+          </div>
+        </div>
+
+        <!-- Aba Gravação de dados -->
+        <div id="gravacao" class="tab-content">
+          <div class="gravacao-container">
+            <!-- Seletor de Caminho -->
+            <div class="form-group">
+              <label for="filepath">Caminho do arquivo CSV:</label>
+              <div class="path-selector">
+                <input
+                  type="text"
+                  id="filepath"
+                  placeholder="Selecione o caminho para salvar o arquivo CSV"
+                  readonly
+                  value="C:\Dados\gerador.csv"
+                >
+                <button id="btnSelectPath" class="btn-secondary">Procurar...</button>
+              </div>
+            </div>
+
+            <!-- Configuração de Tempo -->
+            <div class="form-group">
+              <label for="saveInterval">Intervalo de gravação:</label>
+              <div class="interval-selector">
+                <input
+                  type="number"
+                  id="saveInterval"
+                  min="1"
+                  max="3600000"
+                  value="60"
+                  placeholder="Digite o intervalo"
+                >
+                <select id="timeUnit">
+                  <option value="seconds">Segundos</option>
+                  <option value="milliseconds">Milissegundos</option>
+                </select>
+                <button id="btnConfigTime" class="btn-primary">⚙️ Configurar</button>
+              </div>
+              <small>Tempo atualmente configurado: <span id="currentInterval">60</span>s</small>
+            </div>
+
+            <!-- Botões de Ação -->
+            <div class="action-buttons">
+              <button id="btnStartRecord" class="btn-success">▶️ Iniciar Gravação</button>
+              <button id="btnStopRecord" class="btn-danger" disabled>⏹️ Parar Gravação</button>
+              <button id="btnClearDatabase" class="btn-warning">🗑️ Limpar Banco de Dados</button>
+            </div>
+
+            <!-- Mensagens de Feedback -->
+            <div id="gravacaoMessage" class="message-container"></div>
+
+            <!-- Informações de Arquivo -->
+            <div class="file-info">
+              <h3>Informações do arquivo</h3>
+              <div class="info-grid">
+                <div class="info-item">
+                  <span class="info-label">Caminho:</span>
+                  <span id="infoPath" class="info-value">Não configurado</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Registros salvos:</span>
+                  <span id="infoRecords" class="info-value">0</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Última gravação:</span>
+                  <span id="infoLastSave" class="info-value">Nunca</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Tamanho do arquivo:</span>
+                  <span id="infoFileSize" class="info-value">0 KB</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
